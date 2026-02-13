@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine 💘</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            text-align: center;
+            transition: all 0.6s ease;
+        }
+
+        body.yes-bg {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            position: relative;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .message {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        img {
+            width: 250px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        .buttons {
+            position: relative;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.6);
+            padding: 15px 40px;
+            font-size: 20px;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(255, 77, 109, 0.9);
+        }
+
+        #noBtn {
+            background-color: #a8dadc;
+            color: #333;
+            box-shadow: 0 0 15px rgba(168, 218, 220, 0.6);
+        }
+
+        #noBtn:hover {
+            transform: translate(20px, -20px);
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .celebration {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall 3s ease-in forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff4d6d;
+            animation: confetti-fall 3s ease-in forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .success-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: bounce 1s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Be My Valentine? 💘</h1>
+        <p class="message">I have something to ask you...</p>
+        
+        <img src="https://media.giphy.com/media/G3va3RCjv57D2/giphy.gif" alt="Cute Animation" id="mainImage">
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes! ❤️</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration"></div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainImage = document.getElementById('mainImage');
+        const container = document.querySelector('.container');
+        const celebration = document.getElementById('celebration');
+
+        let noClickCount = 0;
+
+        yesBtn.addEventListener('click', () => {
+            // Hide buttons and message
+            document.querySelector('.message').classList.add('hidden');
+            document.querySelector('.buttons').classList.add('hidden');
+            mainImage.style.display = 'none';
+
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.className = 'success-message';
+            successMsg.textContent = "You're the Best! 🎉💕";
+            container.innerHTML = '';
+            container.appendChild(successMsg);
+
+            // Change background
+            document.body.classList.add('yes-bg');
+
+            // Create celebration effects
+            createCelebration();
+        });
+
+        noBtn.addEventListener('click', () => {
+            noClickCount++;
+
+            // Move the button away
+            const randomX = (Math.random() - 0.5) * 400;
+            const randomY = (Math.random() - 0.5) * 300;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+            // Funny messages for each click
+            const messages = [
+                "Are you sure?",
+                "Really sure?",
+                "Think again!",
+                "Give it another thought!",
+                "You might regret this!",
+                "Please?",
+                "Say yes!",
+                "I promise I'm worth it!",
+                "One more chance?",
+                "Just say yes already! 💔"
+            ];
+
+            if (noClickCount <= messages.length) {
+                const message = document.querySelector('.message');
+                message.textContent = messages[noClickCount - 1];
+                
+                // Make yes button bigger each time
+                const currentSize = parseFloat(yesBtn.style.fontSize || '20px');
+                yesBtn.style.fontSize = (currentSize + 5) + 'px';
+                yesBtn.style.padding = '15px ' + (40 + noClickCount * 10) + 'px';
+            }
+        });
+
+        function createCelebration() {
+            // Create falling hearts
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 0.5 + 's';
+                    celebration.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+
+            // Create confetti
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = ['#ff4d6d', '#f72585', '#b5179e', '#7209b7'][Math.floor(Math.random() * 4)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                celebration.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
